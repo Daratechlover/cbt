@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BECE English Language 2012 — CBT Practice</title>
+<style>
+:root{
+  --ink:#1c1b29; --muted:#6b7280; --bg:#f4f3fb; --card:#ffffff; --optbg:#fafafe;
+  --accent:#5b46e8; --accent-soft:#efecfd; --accent-hover:#4a37cc;
+  --success:#16b884; --success-soft:#e3faf3; --danger:#dc2626; --danger-soft:#fdeceb;
+  --border:#e7e5f3; --shadow:0 10px 30px -12px rgba(28,27,41,.15);
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#eceafd; --muted:#a6a3c2; --bg:#131126; --card:#1c1a34; --optbg:#221f42;
+    --accent:#8b78ff; --accent-soft:#2a2650; --accent-hover:#a597ff;
+    --success:#34d399; --success-soft:#123a30; --danger:#f87171; --danger-soft:#4a1f1f;
+    --border:#2e2b52; --shadow:0 10px 30px -12px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#eceafd; --muted:#a6a3c2; --bg:#131126; --card:#1c1a34; --optbg:#221f42;
+  --accent:#8b78ff; --accent-soft:#2a2650; --accent-hover:#a597ff;
+  --success:#34d399; --success-soft:#123a30; --danger:#f87171; --danger-soft:#4a1f1f;
+  --border:#2e2b52; --shadow:0 10px 30px -12px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100%}
+html,body{height:100%}
+.app{max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 1.25rem}
+.top{padding:1.5rem 0 1rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.95rem}
+.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#8b78ff);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:800}
+.chips{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.score-chip{flex-shrink:0;background:var(--card);border:1px solid var(--border);padding:.4rem .8rem;border-radius:999px;font-size:.85rem;font-weight:700;color:var(--accent);box-shadow:var(--shadow)}
+.timer-chip{flex-shrink:0;background:var(--card);border:1px solid var(--border);padding:.4rem .85rem;border-radius:999px;font-size:.85rem;font-weight:800;color:var(--ink);box-shadow:var(--shadow);font-variant-numeric:tabular-nums}
+.timer-chip.warn{background:var(--danger-soft);color:var(--danger);border-color:var(--danger)}
+.progress-track{width:100%;height:6px;background:var(--border);border-radius:999px;overflow:hidden;margin-bottom:.4rem}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#8b78ff);border-radius:999px;transition:width .3s ease;width:0%}
+.progress-meta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:1rem}
+.stack{flex:1;display:flex;align-items:center;justify-content:center;padding:.5rem 0 2rem}
+.card{width:100%;background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:2rem;border:1px solid var(--border)}
+.qimg{max-width:100%;height:auto;border-radius:12px;margin:0.75rem 0 1rem;display:block;border:1px solid var(--border);background:#fff}
+.sec{font-size:.78rem;color:var(--muted);font-style:italic;margin-bottom:.9rem;line-height:1.4}
+.qtext u{text-decoration:underline;text-underline-offset:3px}
+.qtext{font-size:1.15rem;font-weight:600;line-height:1.4;margin-bottom:1.25rem;white-space:pre-line}
+.opts{display:grid;gap:.7rem}
+.opt{display:flex;align-items:center;gap:.85rem;width:100%;text-align:left;padding:.9rem 1.1rem;background:var(--optbg);border:2px solid var(--border);border-radius:14px;cursor:pointer;font-size:.96rem;color:var(--ink);transition:all .15s ease;font-family:inherit}
+.opt:hover:not(:disabled){border-color:#c7c0f7;background:var(--accent-soft)}
+.opt:disabled{cursor:default}
+.letter{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--border);color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
+.opt.correct{background:var(--success-soft);border-color:var(--success)}
+.opt.correct .letter{background:var(--success);color:#fff}
+.opt.wrong{background:var(--danger-soft);border-color:var(--danger)}
+.opt.wrong .letter{background:var(--danger);color:#fff}
+.opt.dim{opacity:.55}
+.opt.sel{background:var(--accent-soft);border-color:var(--accent)}
+.opt.sel .letter{background:var(--accent);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:1.25rem 0 1rem}
+.btn{border:none;cursor:pointer;font-weight:700;font-size:.9rem;border-radius:999px;padding:.8rem 1.75rem;background:var(--accent);color:#fff;box-shadow:0 8px 18px -6px rgba(91,70,232,.55);transition:opacity .2s,transform .1s;display:none;font-family:inherit}
+.btn.show{display:inline-block}
+.btn:hover{background:var(--accent-hover)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.feedback{margin-top:1.25rem;padding:1rem 1.1rem;border-radius:14px;font-size:.88rem;line-height:1.5;display:none}
+.feedback.show{display:block}
+.feedback.right{background:var(--success-soft);color:var(--ink);border:1px solid var(--success)}
+.feedback.wrong{background:var(--danger-soft);color:var(--ink);border:1px solid var(--danger)}
+.feedback b{display:block;margin-bottom:.3rem;font-size:.95rem}
+.submit-banner{margin:0 auto 1.25rem;padding:.85rem 1.1rem;border-radius:12px;font-size:.9rem;font-weight:700;border:1px solid var(--border);background:var(--accent-soft);color:var(--accent)}
+.submit-banner.ok{background:var(--success-soft);color:var(--success);border-color:var(--success)}
+.submit-banner.err{background:var(--danger-soft);color:var(--danger);border-color:var(--danger)}
+.results{display:none;max-width:640px;margin:0 auto;padding:3rem 1.25rem;padding-top:calc(3rem + env(safe-area-inset-top,0px))}
+.rcard{background:var(--card);border-radius:24px;box-shadow:var(--shadow);border:1px solid var(--border);padding:2.5rem 2rem;text-align:center}
+.rcard h1{font-size:1.4rem;margin-bottom:.25rem}
+.rsub{color:var(--muted);font-size:.9rem;margin-bottom:1.25rem}
+.ring{width:160px;height:160px;border-radius:50%;margin:0 auto 1.25rem;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--accent) calc(var(--pct)*1%),var(--border) 0);position:relative}
+.ring::before{content:'';position:absolute;width:128px;height:128px;border-radius:50%;background:var(--card)}
+.ring-label{position:relative;font-size:2rem;font-weight:800}
+.score-text{font-size:1.05rem;font-weight:700;margin-bottom:1rem}
+.stats{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.stat{padding:.4rem .85rem;border-radius:999px;font-size:.8rem;font-weight:700;border:1px solid var(--border)}
+.stat.p{background:var(--success-soft);color:var(--success);border-color:var(--success)}
+.stat.f{background:var(--danger-soft);color:var(--danger);border-color:var(--danger)}
+.stat.u{background:var(--accent-soft);color:var(--muted)}
+.gridtitle{font-size:.8rem;color:var(--muted);margin:.25rem 0 .6rem;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:.45rem;margin-bottom:1.5rem}
+.gchip{border:none;cursor:pointer;border-radius:10px;padding:.55rem 0;font-weight:700;font-size:.8rem;color:#fff;font-family:inherit}
+.gchip.pass{background:var(--success)}
+.gchip.fail{background:var(--danger)}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ghost{background:var(--accent-soft);color:var(--accent);box-shadow:none}
+.ghost:hover{background:var(--accent-soft);opacity:.85}
+.rev-toggle{width:100%;margin-top:1.25rem;padding:.7rem 1.5rem}
+.filters{display:none;gap:.5rem;justify-content:center;margin-top:1.25rem;flex-wrap:wrap}
+.filters.open{display:flex}
+.fbtn{display:inline-block;box-shadow:none;padding:.5rem 1.1rem;font-size:.8rem;background:var(--accent-soft);color:var(--accent)}
+.fbtn.active{background:var(--accent);color:#fff}
+.review{display:none;text-align:left;margin-top:1.25rem}
+.review.open{display:block}
+.ritem{border-top:1px solid var(--border);padding:.9rem 0}
+.ritem:first-child{border-top:none}
+.ritem.flash{animation:fl 1.2s ease}
+@keyframes fl{0%,60%{background:var(--accent-soft)}100%{background:transparent}}
+.rihead{display:flex;gap:.55rem;align-items:flex-start;margin-bottom:.4rem}
+.ricon{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:#fff;margin-top:.1rem}
+.ricon.pass{background:var(--success)}
+.ricon.fail{background:var(--danger)}
+.riq{font-size:.85rem;font-weight:600;line-height:1.4;white-space:pre-line}
+.rimg{max-width:100%;height:auto;border-radius:8px;margin:.4rem 0 .4rem 1.75rem;border:1px solid var(--border);background:#fff;display:block;width:calc(100% - 1.75rem);max-width:300px}
+.riline{font-size:.8rem;margin:.15rem 0;padding-left:1.75rem;color:var(--muted)}
+.riline.correct{color:var(--success);font-weight:600}
+.riline.wrong{color:var(--danger);font-weight:600}
+.riexp{font-size:.78rem;margin:.3rem 0 0;padding-left:1.75rem;color:var(--muted);line-height:1.45}
+@media print{
+  :root,:root[data-theme="dark"]{--ink:#000;--muted:#444;--bg:#fff;--card:#fff;--border:#ccc;--accent-soft:#f1f1f1;--success-soft:#fff;--danger-soft:#fff;--success:#0a8a5e;--danger:#c01f1f;--accent:#3b2fb0;--shadow:none}
+  body,html{background:#fff;height:auto}
+  .actions,.rev-toggle,.filters,.gridtitle,#quiz-screen,#login-screen{display:none !important}
+  .results{display:block !important;padding:0;max-width:none}
+  .rcard{box-shadow:none;border:none;padding:0}
+  .review{display:block !important}
+  .ritem{display:block !important;break-inside:avoid;page-break-inside:avoid}
+  .ring,.gchip,.ricon,.stat,.ring::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ring::before{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<div id="login-screen" style="max-width:420px;margin:4rem auto;padding:2rem;background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);text-align:center;">
+  <div class="mark" style="margin:0 auto .9rem;width:44px;height:44px;font-size:1.1rem;">E</div>
+  <h2 style="margin-bottom:.4rem;">BECE English 2012 CBT</h2>
+  <p style="color:var(--muted);font-size:.88rem;margin-bottom:1.25rem;line-height:1.45;">
+    Enter your registered Student ID to begin.<br>
+    Time allowed: <b>40 minutes</b> (1 minute per question).
+  </p>
+  <input id="login-id" type="text" placeholder="e.g. STD001"
+    style="width:100%;padding:.8rem 1rem;border-radius:12px;border:1px solid var(--border);background:var(--optbg);color:var(--ink);font-size:1rem;margin-bottom:.75rem;">
+  <button class="btn show" id="login-btn" style="width:100%;">Start Test</button>
+  <p id="login-msg" style="color:var(--danger);font-size:.85rem;margin-top:.75rem;min-height:1.2rem;"></p>
+</div>
+
+<div class="app" id="quiz-screen" style="display:none;">
+  <div class="top">
+    <div class="brand"><div class="mark">E</div><span>BECE English Language 2012</span></div>
+    <div class="chips">
+      <div class="timer-chip" id="timer-chip">⏱ 40:00</div>
+      <div class="score-chip" id="score-chip">Answered: 0/40</div>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
+  <div class="progress-meta"><span id="pcount">Question 1 of 40</span><span id="pans">0 answered</span></div>
+  <div class="stack">
+    <div class="card">
+      <div id="qimg-wrap"></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </div>
+  <div class="nav"><button class="btn ghost" id="prev-btn">← Previous</button><button class="btn" id="next-btn">Next →</button></div>
+</div>
+
+<div class="results" id="results-screen">
+  <div class="rcard">
+    <h1>Quiz complete</h1>
+    <div class="rsub" id="rsub">BECE English Language 2012 — Objective CBT</div>
+    <div class="submit-banner" id="submit-banner">Submitting your score…</div>
+    <div class="ring" id="ring"><div class="ring-label" id="ring-label">0%</div></div>
+    <div class="score-text" id="score-text"></div>
+    <div class="stats" id="stats"></div>
+    <div class="gridtitle">Tap a number to jump to that question's review (green = passed, red = failed)</div>
+    <div class="grid" id="grid"></div>
+    <div class="actions">
+      <button class="btn show" id="print-btn">🖨 Print Result</button>
+    </div>
+    <button class="btn show ghost rev-toggle" id="rev-toggle">Hide Answer Review</button>
+    <div class="filters open" id="filters">
+      <button class="btn fbtn active" data-f="all">All</button>
+      <button class="btn fbtn" data-f="fail">Failed</button>
+      <button class="btn fbtn" data-f="pass">Passed</button>
+    </div>
+    <div class="review open" id="review"></div>
+  </div>
+</div>
+
+<script>
+// ---------- Settings ----------
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyKUg5b-EF6aePuMQa1ClykoRoxT1_U29tPmKx9N6adq_majLZSSLFNQv4wcjFtnnHm/exec';
+const SECONDS_PER_QUESTION = 60; // 1 minute per question
+
+// ---------- Questions ----------
+const SA="Section A — Choose the alternative that most suitably completes each sentence.";
+const SB="Section B — Choose the alternative nearest in meaning to the underlined word.";
+const SC="Section C — Choose the alternative that best explains the underlined group of words.";
+const SD="Section D — Choose the alternative most nearly OPPOSITE in meaning to the underlined word.";
+const LIT="Part B (Literature) — Choose the option that correctly answers the question or completes the sentence.";
+const Q = [
+{sec:SA,q:"Two people perished ……………. the spot.",o:["upon","in","on","through"],a:2,exp:"The fixed expression is “perished on the spot” (died right there and then)."},
+{sec:SA,q:"Oyo fell ill ……………. measles.",o:["at","by","of","with"],a:2,exp:"We say “fall ill of/with a disease”; of is the standard preposition used here for a specific illness such as measles."},
+{sec:SA,q:"The doctor gave ……………. to the patient.",o:["some good advice","much good advices","many good advice","some good advices"],a:0,exp:"“Advice” is uncountable and has no plural form, so “some good advice” is correct."},
+{sec:SA,q:"All girls were supposed to wear ……………. during the Speech Day.",o:["new, white, long dresses","new, long, white dresses","long, white, new dresses","white, new long dresses"],a:1,exp:"Adjectives follow the order: age/condition (new), size/length (long), then colour (white): new, long, white dresses."},
+{sec:SA,q:"“I think you know ……………. already,” said the host to all the participants.",o:["one another","each other","themselves","ourselves"],a:0,exp:"“One another” is used for more than two people (all the participants); “each other” is for two."},
+{sec:SA,q:"The girls asserted that both tennis racquets were …………….",o:["of Akologos","Akologo’s","Akologo’s own","Akologo"],a:1,exp:"Possession is shown with the possessive form “Akologo’s”."},
+{sec:SA,q:"Children usually take ……………. their parents in appearance.",o:["after","from","to","up"],a:0,exp:"“Take after” means to resemble."},
+{sec:SA,q:"We haven’t had ……………. rice to eat this week.",o:["some","little","any","many"],a:2,exp:"In negative sentences with uncountable nouns we use “any”: haven’t had any rice."},
+{sec:SA,q:"The chief praised the ……………. during the students’ demonstration.",o:["policemen’s behaviours","policemen behaviours","policemen’s behaviour","policemens’ behaviour"],a:2,exp:"“Policemen” is an irregular plural so possession is “policemen’s”; “behaviour” is uncountable here."},
+{sec:SA,q:"When the lights went off I ……………. my supper.",o:["have eaten","have been eating","am eating","was eating"],a:3,exp:"A past continuous action (was eating) interrupted by another past event (the lights went off)."},
+{sec:SA,q:"The doctor said she ……………. if she had not kept strictly to her diet.",o:["has died","will die","would die","would have died"],a:3,exp:"Third conditional: if + past perfect (had not kept) → would have + past participle (would have died)."},
+{sec:SA,q:"We saw the plane ……………. for Kumasi.",o:["take on","take of","take off","take out"],a:2,exp:"“Take off” is the phrasal verb meaning an aircraft leaves the ground."},
+{sec:SA,q:"There are many big houses in our area, …………….?",o:["isn’t it","aren’t they","weren’t there","aren’t there"],a:3,exp:"The question tag for “There are …” is “aren’t there?”."},
+{sec:SA,q:"You have cut the grass, …………….?",o:["haven’t you","did you","didn’t you","had you"],a:0,exp:"A positive statement with “have” takes a negative tag with the same auxiliary: haven’t you?"},
+{sec:SA,q:"The new airport ……………. next year.",o:["will be completed","shall complete","will be completing","shall have completed"],a:0,exp:"The airport receives the action, so the passive “will be completed” is correct."},
+{sec:SA,q:"Walking in the rain is not good, …………….?",o:["is not","is it","must not","must it"],a:1,exp:"The statement is negative (is not), so the tag is positive: is it?"},
+{sec:SA,q:"Go over your work carefully, ……………. you?",o:["do","will","may","shall"],a:1,exp:"Imperative sentences take the tag “will you?”."},
+
+{sec:SB,q:"About fifty houses were <u>demolished</u> to make way for the new road.",o:["removed","attacked","destroyed","displayed"],a:2,exp:"“Demolished” means pulled down or destroyed."},
+{sec:SB,q:"The headmaster took <u>drastic</u> action against the culprits.",o:["bold","dangerous","necessary","severe"],a:3,exp:"“Drastic” means extreme or severe."},
+{sec:SB,q:"It was <u>forecast</u> that there would be floods this year.",o:["deduced","predicted","imagined","observed"],a:1,exp:"To forecast is to predict what will happen in the future."},
+{sec:SB,q:"Many people <u>revered</u> the old man for his charity to the poor.",o:["glorified","respected","feared","praised"],a:1,exp:"“Revered” means to hold in deep respect."},
+{sec:SB,q:"When they reached the <u>frontier</u>, the customs officer stopped the car.",o:["fence","gate","entrance","border"],a:3,exp:"A frontier is the border between two countries."},
+
+{sec:SC,q:"Awuni normally <u>feels at home</u> in my house. This means that Awuni ……………. in my house.",o:["feels comfortable","lives","moves about","eats"],a:0,exp:"“Feel at home” means to feel comfortable and relaxed."},
+{sec:SC,q:"The students were advised to stop <u>building castles in the air</u>. This means that the students should",o:["be serious and realistic","not worry about castles","be serious and hardworking","not build any more castles"],a:0,exp:"“Building castles in the air” means daydreaming or having unrealistic plans; the advice is to be realistic."},
+{sec:SC,q:"The chief told his linguist not to <u>beat about the bush</u>. This means that the linguist must",o:["not stammer","go straight to the point","not enter the bush","cut down the bush"],a:1,exp:"“Beat about the bush” means to avoid the main point; so the linguist must go straight to the point."},
+{sec:SC,q:"Immediately Ekuba’s mother left the house, she <u>let the cat out of the bag</u>. This means that Ekuba",o:["bought a cat","took the cat from the bag","left her house","revealed the secret"],a:3,exp:"“Let the cat out of the bag” means to reveal a secret."},
+{sec:SC,q:"The teacher <u>poured cold water on</u> Sena’s suggestion. This means that the teacher",o:["challenged Sena’s suggestion","approved of Sena’s suggestion","discouraged Sena","provoked Sena"],a:2,exp:"“Pour cold water on” means to discourage or show a lack of enthusiasm for something."},
+
+{sec:SD,q:"He had applied for a <u>permanent</u> job.",o:["a boring","a dull","an exacting","a temporary"],a:3,exp:"“Permanent” (lasting) is opposite to “temporary”."},
+{sec:SD,q:"He has a <u>violent</u> temper.",o:["mild","natural","flexible","pleasant"],a:0,exp:"“Violent” (fierce) is opposite to “mild” (gentle)."},
+{sec:SD,q:"His position made him <u>humble</u>.",o:["stubborn","wicked","arrogant","selfish"],a:2,exp:"“Humble” (modest) is opposite to “arrogant” (proud)."},
+{sec:SD,q:"That is a <u>genuine</u> painting.",o:["bad","fake","damaged","poor"],a:1,exp:"“Genuine” (real) is opposite to “fake”."},
+{sec:SD,q:"The soldier <u>climbed</u> the mountain carefully.",o:["descended","circled","fell off","looked up"],a:0,exp:"“Climbed” (went up) is opposite to “descended” (went down)."},
+
+{sec:LIT,q:"The main idea in a novel or play is the …………….",o:["suspense","plot","gist","theme"],a:3,exp:"The theme is the central or main idea in a work of literature."},
+{sec:LIT,q:"The three main forms of literature are prose, drama and …………….",o:["novel","satire","poetry","prosody"],a:2,exp:"The three main genres of literature are prose, drama and poetry."},
+{sec:LIT,q:"Read the stanza and answer:\n\n“Time, like an ever-rolling stream,\nBears all its sons away.\nThey fly forgotten, as a dream\nDies at the opening day.”\n\nTime in the stanza is being used as …………….",o:["symbol","simile","synecdoche","personification"],a:3,exp:"Time is given human qualities (it bears away its “sons”), which is personification. (The phrase “like an ever-rolling stream” is a simile, but time itself is personified.)"},
+{sec:LIT,q:"Using the same stanza:\n\n“Time, like an ever-rolling stream,\nBears all its sons away.\nThey fly forgotten, as a dream\nDies at the opening day.”\n\nThe rhyme scheme of the stanza is …………….",o:["abba","bbaa","abab","baba"],a:2,exp:"stream (a), away (b), dream (a), day (b) → abab."},
+{sec:LIT,q:"The place and time of the action of a play or novel is its …………….",o:["background","setting","scene","atmosphere"],a:1,exp:"Setting is the time and place in which the action occurs."},
+{sec:LIT,q:"One of the following helps best to create interest in a work of art:",o:["rhythm","preface","epilogue","suspense"],a:3,exp:"Suspense keeps the audience curious about what will happen next, creating interest."},
+{sec:LIT,q:"The main function of imagery in literature is to make readers / listeners …………….",o:["appreciate the great efforts of writers","understand clearly what writers put across","admire how learned writers are","know literature is different from other uses of language"],a:1,exp:"Imagery uses vivid descriptive language so that readers understand and picture clearly what the writer means."},
+{sec:LIT,q:"A character in a play that opposes the hero or heroine is the …………….",o:["antagonist","challenger","opponent","protagonist"],a:0,exp:"The antagonist opposes the protagonist (hero/heroine)."}
+];
+
+// ===== State & Persistence =====
+const STORAGE_KEY = 'bece_english_2012_cbt';
+let idx = 0, answered = new Array(Q.length).fill(null);
+let currentStudent = null;
+let timeLeft = Q.length * SECONDS_PER_QUESTION;
+let timerInterval = null;
+let hasSubmitted = false;
+let finished = false; // true once the test has ended
+
+// Progress is saved separately for each Student ID
+function storageKey(){ return STORAGE_KEY + '_' + currentStudent.id.toUpperCase(); }
+function saveState(){
+  if(!currentStudent) return;
+  try{ localStorage.setItem(storageKey(), JSON.stringify({idx, answered, timeLeft, finished})); }catch(e){}
+}
+function loadState(){
+  // start clean, then restore only this student's saved work
+  idx = 0;
+  answered = new Array(Q.length).fill(null);
+  timeLeft = Q.length * SECONDS_PER_QUESTION;
+  finished = false;
+  hasSubmitted = false;
+  try{
+    const data = JSON.parse(localStorage.getItem(storageKey()));
+    if(data && Array.isArray(data.answered) && data.answered.length === Q.length){
+      idx = Math.min(data.idx || 0, Q.length-1);
+      answered = data.answered;
+      if(typeof data.timeLeft === 'number') timeLeft = data.timeLeft;
+      finished = data.finished === true;
+    }
+  }catch(e){}
+}
+function clearState(){ try{ localStorage.removeItem(storageKey()); }catch(e){} }
+
+// ===== Timer (1 minute per question) =====
+function formatTime(sec){
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function updateTimerUI(){
+  const chip = document.getElementById('timer-chip');
+  chip.textContent = `⏱ ${formatTime(Math.max(0, timeLeft))}`;
+  chip.classList.toggle('warn', timeLeft <= 120);
+}
+function startTimer(){
+  stopTimer();
+  updateTimerUI();
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    updateTimerUI();
+    saveState();
+    if(timeLeft <= 0){
+      stopTimer();
+      showResults(true);
+    }
+  }, 1000);
+}
+function stopTimer(){
+  if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+}
+
+// ===== Login Verification =====
+document.getElementById('login-btn').onclick = async () => {
+  const id = document.getElementById('login-id').value.trim();
+  const msg = document.getElementById('login-msg');
+  const btn = document.getElementById('login-btn');
+  if (!id) { msg.textContent = 'Please enter your Student ID.'; return; }
+
+  btn.disabled = true;
+  msg.style.color = 'var(--muted)';
+  msg.textContent = 'Checking registration…';
+
+  try {
+    const res = await fetch(`${SHEET_URL}?id=${encodeURIComponent(id)}`);
+    const data = await res.json();
+    if (!data.ok) {
+      msg.style.color = 'var(--danger)';
+      msg.textContent = data.error || 'Student ID not found.';
+      btn.disabled = false;
+      return;
+    }
+    if (data.taken) {
+      msg.style.color = 'var(--danger)';
+      msg.textContent = `Hi ${data.name}, you have already submitted this test.`;
+      btn.disabled = false;
+      return;
+    }
+    currentStudent = { id, name: data.name };
+    loadState();
+    document.getElementById('login-screen').style.display = 'none';
+    // A finished or timed-out test cannot be reopened, only re-submitted
+    if (finished || timeLeft <= 0) {
+      showResults(timeLeft <= 0);
+      return;
+    }
+    document.getElementById('quiz-screen').style.display = 'flex';
+    render();
+    startTimer();
+  } catch (err) {
+    msg.style.color = 'var(--danger)';
+    msg.textContent = 'Could not connect. Check your internet and try again.';
+    btn.disabled = false;
+  }
+};
+
+// ===== Quiz Rendering =====
+function render(){
+  const item = Q[idx];
+  const imgWrap = document.getElementById('qimg-wrap');
+  imgWrap.innerHTML = (item.sec ? '<div class="sec">'+item.sec+'</div>' : '') + (item.img ? '<img class="qimg" src="'+item.img+'" alt="Diagram">' : '');
+  document.getElementById('qtext').innerHTML = (idx+1) + ". " + item.q;
+  const opts = document.getElementById('opts');
+  opts.innerHTML = '';
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback';
+  fb.innerHTML = '';
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.className = 'btn show';
+  nextBtn.textContent = idx === Q.length-1 ? 'Submit & See Results' : 'Next →';
+
+  const chosen = answered[idx];
+  item.o.forEach((opt,i)=>{
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = `<span class="letter">${String.fromCharCode(65+i)}</span><span>${opt}</span>`;
+    if(i === chosen) b.classList.add('sel');
+    b.onclick = ()=>{
+      answered[idx] = i;
+      saveState();
+      render();
+    };
+    opts.appendChild(b);
+  });
+
+  const prevBtn = document.getElementById('prev-btn');
+  prevBtn.className = idx > 0 ? 'btn ghost show' : 'btn ghost';
+  updateProgress();
+}
+
+function getScore(){ return Q.reduce((acc,item,i)=> acc + (answered[i]===item.a?1:0), 0); }
+
+function updateProgress(){
+  const answeredCount = answered.filter(a=>a!==null).length;
+  document.getElementById('pfill').style.width = Math.round(((idx+1)/Q.length)*100)+'%';
+  document.getElementById('pcount').textContent = `Question ${idx+1} of ${Q.length}`;
+  document.getElementById('pans').textContent = `${answeredCount} answered`;
+  document.getElementById('score-chip').textContent = `Answered: ${answeredCount}/${Q.length}`;
+}
+
+document.getElementById('prev-btn').onclick = ()=>{
+  if(idx > 0){ idx--; saveState(); render(); window.scrollTo(0,0); }
+};
+
+document.getElementById('next-btn').onclick = ()=>{
+  if(idx < Q.length-1){ idx++; saveState(); render(); window.scrollTo(0,0); }
+  else { showResults(false); }
+};
+
+// ===== Score Submission (verifies success) =====
+async function sendScoreToSheet(score, total, pct, skipped) {
+  const banner = document.getElementById('submit-banner');
+  if (!currentStudent) {
+    banner.className = 'submit-banner err';
+    banner.textContent = 'No registered student session found. Score was not recorded.';
+    return;
+  }
+  banner.className = 'submit-banner';
+  banner.textContent = 'Submitting your score…';
+
+  try {
+    const res = await fetch(SHEET_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        id: currentStudent.id,
+        name: currentStudent.name,
+        score, total, pct, skipped
+      })
+    });
+    const data = await res.json();
+    if (data && data.status === 'ok') {
+      clearState(); // confirmed, so remove the saved answers from this device
+      banner.className = 'submit-banner ok';
+      banner.textContent = `✓ Submitted successfully for ${currentStudent.name} (${currentStudent.id})!`;
+    } else {
+      throw new Error('Unexpected server response');
+    }
+  } catch (err) {
+    banner.className = 'submit-banner err';
+    banner.textContent = '⚠ Submission could not be confirmed. Please keep this screen open and tell your teacher.';
+  }
+}
+
+function showResults(timedOut){
+  stopTimer();
+  finished = true;
+  saveState();
+  document.getElementById('quiz-screen').style.display = 'none';
+  document.getElementById('results-screen').style.display = 'block';
+  window.scrollTo(0,0);
+
+  const score = getScore();
+  const pct = Math.round((score/Q.length)*100);
+  const skipped = answered.filter(a=>a===null).length;
+  const failed = Q.length - score;
+
+  document.getElementById('rsub').textContent = timedOut
+    ? "Time's up! Your test was automatically submitted."
+    : 'BECE English Language 2012 — Objective CBT';
+  document.getElementById('ring').style.setProperty('--pct', pct);
+  document.getElementById('ring-label').textContent = pct+'%';
+  document.getElementById('score-text').textContent = `You scored ${score} out of ${Q.length}`;
+  document.getElementById('stats').innerHTML =
+    `<span class="stat p">✓ Passed: ${score}</span><span class="stat f">✗ Failed: ${failed}</span>` +
+    (skipped ? `<span class="stat u">Unanswered: ${skipped}</span>` : '');
+
+  buildGrid();
+  buildReview();
+  setFilter('all');
+  document.getElementById('review').classList.add('open');
+  document.getElementById('filters').classList.add('open');
+  document.getElementById('rev-toggle').textContent = 'Hide Answer Review';
+
+  if (!hasSubmitted) {
+    hasSubmitted = true;
+    sendScoreToSheet(score, Q.length, pct, skipped);
+  }
+}
+
+function buildGrid(){
+  const g = document.getElementById('grid');
+  g.innerHTML = '';
+  Q.forEach((item,i)=>{
+    const ok = answered[i] === item.a;
+    const b = document.createElement('button');
+    b.className = 'gchip ' + (ok ? 'pass' : 'fail');
+    b.textContent = i+1;
+    b.title = ok ? 'Passed' : 'Failed';
+    b.onclick = ()=>{
+      setFilter('all');
+      document.getElementById('review').classList.add('open');
+      document.getElementById('filters').classList.add('open');
+      document.getElementById('rev-toggle').textContent = 'Hide Answer Review';
+      const el = document.getElementById('r'+i);
+      el.scrollIntoView({behavior:'smooth',block:'center'});
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    };
+    g.appendChild(b);
+  });
+}
+
+function buildReview(){
+  const rev = document.getElementById('review');
+  rev.innerHTML = Q.map((item,i)=>{
+    const chosen = answered[i];
+    const right = chosen === item.a;
+    return `<div class="ritem" id="r${i}" data-s="${right?'pass':'fail'}">
+      <div class="rihead"><div class="ricon ${right?'pass':'fail'}">${right?'✓':'✗'}</div><div class="riq">${i+1}. ${item.q}</div></div>
+      ${item.img ? `<img class="rimg" src="${item.img}" alt="Diagram">` : ''}
+      <div class="riline ${right?'correct':'wrong'}">Your answer: ${chosen!==null ? String.fromCharCode(65+chosen)+'. '+item.o[chosen] : '— (not answered)'}</div>
+      ${right ? '' : `<div class="riline correct">Correct: ${String.fromCharCode(65+item.a)}. ${item.o[item.a]}</div>`}
+      <div class="riexp">${item.exp}</div>
+    </div>`;
+  }).join('');
+}
+
+function setFilter(f){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.toggle('active', b.dataset.f===f));
+  document.querySelectorAll('.ritem').forEach(el=>{
+    el.style.display = (f==='all' || el.dataset.s===f) ? '' : 'none';
+  });
+}
+document.querySelectorAll('.fbtn').forEach(b=> b.onclick = ()=> setFilter(b.dataset.f));
+
+document.getElementById('rev-toggle').onclick = ()=>{
+  const rev = document.getElementById('review');
+  const open = rev.classList.toggle('open');
+  document.getElementById('filters').classList.toggle('open', open);
+  document.getElementById('rev-toggle').textContent = open ? 'Hide Answer Review' : 'Show Answer Review';
+};
+
+document.getElementById('print-btn').onclick = ()=>{
+  setFilter('all');
+  document.getElementById('review').classList.add('open');
+  window.print();
+};
+</script>
+</body>
+</html>
